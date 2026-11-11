@@ -1,0 +1,1 @@
+"""Contract Review Workflow Assistant application."""
