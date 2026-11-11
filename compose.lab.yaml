@@ -1,0 +1,13 @@
+name: mcp-ch07-protocol
+services:
+  lab:
+    build:
+      context: ./backend
+    image: mcp-ch07-protocol:local
+    network_mode: none
+    volumes:
+      - ./backend:/project/backend:ro
+    working_dir: /project/backend
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    command: [python, protocol_lab.py]
