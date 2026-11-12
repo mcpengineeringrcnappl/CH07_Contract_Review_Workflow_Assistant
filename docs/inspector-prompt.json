@@ -1,0 +1,18 @@
+{
+  "_meta": {
+    "io.modelcontextprotocol/serverInfo": {
+      "name": "protocol-capability-lab",
+      "version": "1.0.0"
+    }
+  },
+  "description": "",
+  "messages": [
+    {
+      "role": "user",
+      "content": {
+        "type": "text",
+        "text": "Review a synthetic contract in training-eu; do not provide legal advice."
+      }
+    }
+  ]
+}

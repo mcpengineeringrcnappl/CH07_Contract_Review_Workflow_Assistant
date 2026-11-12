@@ -1,0 +1,13 @@
+{
+  "tools": [
+    {
+      "name": "review_training_contract",
+      "description": "Request host-owned consent and context without reading files or making changes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "title": "review_training_contractArguments"
+      }
+    }
+  ]
+}

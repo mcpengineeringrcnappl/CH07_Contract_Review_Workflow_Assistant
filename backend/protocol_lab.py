@@ -77,7 +77,7 @@ async def complete_jurisdiction(reference, argument, context):
     return types.Completion(values=values, total=len(values), has_more=False)
 
 
-async def exercise(approve=True, max_rounds=10):
+async def exercise(approve=True, max_rounds=10, trace_path=None):
     observed = []
 
     async def elicit(context, parameters):
@@ -95,7 +95,10 @@ async def exercise(approve=True, max_rounds=10):
         return types.CreateMessageResult(role="assistant", model="deterministic-training-callback",
             content=types.TextContent(type="text", text="Synthetic contract: review required; no action authorized."), stop_reason="endTurn")
 
-    parameters = StdioServerParameters(command=sys.executable, args=[str(Path(__file__).resolve()), "--server"])
+    arguments = [str(Path(__file__).resolve()), "--server"]
+    if trace_path is not None:
+        arguments = [str(Path(__file__).with_name("protocol_trace.py")), str(trace_path)]
+    parameters = StdioServerParameters(command=sys.executable, args=arguments)
     async with Client(parameters, elicitation_callback=elicit, list_roots_callback=roots,
                       sampling_callback=sample, input_required_max_rounds=max_rounds) as client:
         result = await client.call_tool("review_training_contract", {})
@@ -109,8 +112,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--server", action="store_true")
     parser.add_argument("--decline", action="store_true")
+    parser.add_argument("--trace", type=Path)
     arguments = parser.parse_args()
     if arguments.server:
         server.run(transport="stdio")
     else:
-        print(json.dumps(asyncio.run(exercise(not arguments.decline)), indent=2))
+        print(json.dumps(asyncio.run(exercise(not arguments.decline, trace_path=arguments.trace)), indent=2))

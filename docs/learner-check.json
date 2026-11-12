@@ -1,0 +1,46 @@
+{
+  "chapter": 7,
+  "status": "passed",
+  "selected_paths": [
+    "/project/backend/tests",
+    "/project/backend/test_protocol_lab.py"
+  ],
+  "scope": "Deterministic chapter contracts and negative cases; no model-quality or production claim",
+  "source_sha256": {
+    "backend/app/__init__.py": "a0de71c64b616521eacbc546630478dc80160f930c128d0cd69085a46366e790",
+    "backend/app/contract_adapter.py": "21ac027c3f3b29e7e92bef555bfa918893ad5b16071ae55a0404ea150b8c022e",
+    "backend/app/contract_agent.py": "d075e686f5c5b791c2bc3c2f70a1bce037dfff07b855b7fd7c799eefbea47249",
+    "backend/app/contract_api.py": "445374fd6a1f036310d954964825c65c11a464530f40e5fbdc42abecf4d12110",
+    "backend/app/contract_domain.py": "188500bb81b3498c3ffcd7f7aa788eddb8be7318053801ccc427ae5d4ad3b3db",
+    "backend/app/contract_mcp.py": "eac4d4f21484c76ad7abde4f6b844fc404fad248c3f4517ca5b4748fcd182997",
+    "backend/app/contract_models.py": "c5456201b1d05a52c399d20134ddd402d9839a942347345e7e8c4f1f31c38360",
+    "backend/app/contract_store.py": "41d3f11f326a0fdacf0c09f17c897fb1d79ffab1719abbe4784fa9ff732e2311",
+    "backend/app/contract_telemetry.py": "afbef395969c44af661045b32ebe3671e3904b80af36bab327e40c7a908c209a",
+    "backend/protocol_lab.py": "5bdc403460d0ad7f1afee9c3b29b92ef3138e11f7ec90d0102e344ae212ec282",
+    "backend/protocol_trace.py": "396f407dad7fa59213f1bcad149c4fc0ed4aa2bd0f5e994bfb2459b8fdcb602f",
+    "backend/test_protocol_lab.py": "c2e75a8d9aa5fd9109a2aafada26f4627866aaeb3f580aca6438564874570fd4",
+    "backend/tests/test_contract_api.py": "a47a1f758f96eaa69b1762a8fb8974fb25585ddfd978052e35815f467aae5a6c",
+    "backend/tests/test_contract_domain.py": "b0f7f9ceadf51339461e16b8e9bb707e4b03931a167771874aebb01f2929a95e",
+    "backend/tests/test_contract_mcp_protocol.py": "7d648a3d72744815fb87f8c1be29be3932e88fcf5e5b127a8b2eda139203128c",
+    "backend/tests/test_contract_state_machine.py": "fbaf648dd93d21f1b62b3a78bb6c1bb0c60b4373e589640dcd4128530283f1c1"
+  },
+  "command": [
+    "/usr/local/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "-o",
+    "asyncio_default_fixture_loop_scope=function",
+    "--junitxml=/tmp/learner-results.xml",
+    "/project/backend/tests",
+    "/project/backend/test_protocol_lab.py"
+  ],
+  "exit_code": 0,
+  "tests": 14,
+  "skipped": 0,
+  "failures": [],
+  "next_step": "Explain the invariants and complete the independent exercise.",
+  "seconds": 7.603
+}
